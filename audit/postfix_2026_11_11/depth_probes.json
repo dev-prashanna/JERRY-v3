@@ -1,0 +1,13 @@
+{
+  "bf16_input_dtype": "torch.bfloat16",
+  "stationary_turn_drift": {
+    "ALIGN": 0.0,
+    "RESCAN": 0.0,
+    "LOOK_AROUND": 0.0
+  },
+  "enabled_undistorter_created": true,
+  "headless_failure_return_code": 2,
+  "headless_failure_called_stop": true,
+  "shutdown_returned_with_live_inference": false,
+  "pipeline_reported_started_after_stop": false
+}

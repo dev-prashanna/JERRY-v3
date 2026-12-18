@@ -1,0 +1,49 @@
+{
+  "arrival_while_movement_disabled": {
+    "completed_goals": 0,
+    "planner_state": "EXPLORING"
+  },
+  "correction_pose": [
+    0.2,
+    0.0,
+    0.0
+  ],
+  "stationary_goal_churn_progress": {
+    "alive_through_100_s": false,
+    "last_progress": 0
+  },
+  "distance_for_same_0_39_m_trajectory": {
+    "EXPLORE": 0.37,
+    "GAIN_CLEARANCE": 0.37,
+    "TRACKING_BRIDGE": 0.37
+  },
+  "concurrent_checkpoint_errors": [],
+  "planner_benchmark": [
+    {
+      "size": 80,
+      "cells": 6400,
+      "scenario": "fully observed free grid; no unknown frontier",
+      "median_ms": 1.0748810000222875,
+      "max_ms": 1.1207390002709872
+    },
+    {
+      "size": 160,
+      "cells": 25600,
+      "scenario": "fully observed free grid; no unknown frontier",
+      "median_ms": 1.9313279999551014,
+      "max_ms": 2.805377999720804
+    },
+    {
+      "size": 240,
+      "cells": 57600,
+      "scenario": "fully observed free grid; no unknown frontier",
+      "median_ms": 5.205145000218181,
+      "max_ms": 5.843276000177866
+    }
+  ],
+  "path_follower_repeated_same_grid": {
+    "calls": 100,
+    "median_ms": 0.23446050022357667,
+    "max_ms": 3.688124000291282
+  }
+}

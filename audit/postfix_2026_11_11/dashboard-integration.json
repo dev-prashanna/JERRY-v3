@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "domain": "91",
+  "qt_platform": "offscreen",
+  "startup_disarmed": true,
+  "task_id": "7fbf1c85cd6d41ed97d7621264826cc9",
+  "authorized_motion": true,
+  "terminal": "CANCELLED",
+  "stop_no_restart": true
+}

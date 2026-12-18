@@ -1,0 +1,97 @@
+{
+  "sdf": {
+    "model.sdf": "Valid.",
+    "captured_room.sdf": "Valid.",
+    "captured_room_vbmd.sdf": "Valid."
+  },
+  "primitive_collisions": true,
+  "resources_exist": true,
+  "unique_parts": true,
+  "spawn_clearance_m": 0.675000011920929,
+  "visuals": 132,
+  "collisions": 50,
+  "live": {
+    "physics_contact_probes": {
+      "floor": {
+        "expected_z": 0.04,
+        "observed_xyz": [
+          0.7,
+          -0.4,
+          0.037559306506901535
+        ]
+      },
+      "bed": {
+        "expected_z": 0.64,
+        "observed_xyz": [
+          -1.4,
+          0.0,
+          0.639998881116187
+        ]
+      },
+      "under_desk": {
+        "expected_z": 0.04,
+        "observed_xyz": [
+          -0.35,
+          1.18,
+          0.03902255650690096
+        ]
+      },
+      "wardrobe": {
+        "expected_z": 2.14,
+        "observed_xyz": [
+          1.6,
+          0.5,
+          2.139998881116187
+        ]
+      },
+      "ceiling": {
+        "expected_z": 2.87,
+        "observed_xyz": [
+          0.4,
+          -0.3,
+          2.869990013538584
+        ]
+      }
+    },
+    "rendered_cameras": {
+      "robot_camera": {
+        "width": 640,
+        "height": 480,
+        "std": 33.59607036005829
+      },
+      "overhead": {
+        "width": 1024,
+        "height": 1024,
+        "std": 50.70090787721642
+      },
+      "room_view": {
+        "width": 1280,
+        "height": 720,
+        "std": 48.39523682446165
+      }
+    },
+    "engine": "Gazebo Sim 8.15.0",
+    "partition": "captured_room_validation_352457",
+    "robot": {
+      "settled_xyz": [
+        0.18,
+        -0.35,
+        -9.916257520196224e-08
+      ],
+      "sonar_rays": {
+        "rear": [
+          1.010847568511963,
+          1.0055333375930786,
+          0.9991744160652161,
+          0.99391770362854,
+          0.9956346154212952,
+          0.9977567195892334,
+          0.9918225407600403,
+          1.0044041872024536,
+          1.0058531761169434
+        ]
+      },
+      "actuator_commands_sent": false
+    }
+  }
+}

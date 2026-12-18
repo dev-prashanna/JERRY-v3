@@ -1,0 +1,51 @@
+{
+  "arrival_while_movement_disabled": {
+    "completed_goals": 1,
+    "planner_state": "ARRIVED"
+  },
+  "correction_pose": [
+    0.2,
+    0.0,
+    0.0
+  ],
+  "stationary_goal_churn_progress": {
+    "alive_through_100_s": true,
+    "last_progress": 100
+  },
+  "distance_for_same_0_39_m_trajectory": {
+    "EXPLORE": 0.305,
+    "GAIN_CLEARANCE": 0.0,
+    "TRACKING_BRIDGE": 0.0
+  },
+  "concurrent_checkpoint_errors": [
+    "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmp96cff1j1/shared.tmp' -> '/tmp/tmp96cff1j1/shared.npz'"
+  ],
+  "planner_benchmark": [
+    {
+      "size": 80,
+      "cells": 6400,
+      "scenario": "fully observed free grid; no unknown frontier",
+      "median_ms": 119.37015000000883,
+      "max_ms": 155.80517700004748
+    },
+    {
+      "size": 160,
+      "cells": 25600,
+      "scenario": "fully observed free grid; no unknown frontier",
+      "median_ms": 462.00890200009326,
+      "max_ms": 489.62126300000364
+    },
+    {
+      "size": 240,
+      "cells": 57600,
+      "scenario": "fully observed free grid; no unknown frontier",
+      "median_ms": 1069.7392320000745,
+      "max_ms": 1151.90812000003
+    }
+  ],
+  "path_follower_repeated_same_grid": {
+    "calls": 100,
+    "median_ms": 2.57044049999422,
+    "max_ms": 5.6126189999758935
+  }
+}

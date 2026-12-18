@@ -1,0 +1,56 @@
+{
+  "suites": {
+    "jerry_firmware": {
+      "exit_code": 0,
+      "duration_s": 7.258,
+      "passed": 49
+    },
+    "depth_slam": {
+      "exit_code": 0,
+      "duration_s": 43.229,
+      "passed": 191,
+      "skipped": 1
+    },
+    "aura": {
+      "exit_code": 0,
+      "duration_s": 76.021,
+      "passed": 409
+    },
+    "vqa": {
+      "exit_code": 0,
+      "duration_s": 40.592,
+      "passed": 89
+    },
+    "camera_receiver": {
+      "exit_code": 0,
+      "duration_s": 3.385,
+      "passed": 4
+    },
+    "watchdog": {
+      "exit_code": 0,
+      "duration_s": 2.707,
+      "passed": 2
+    },
+    "physics": {
+      "exit_code": 0,
+      "duration_s": 4.926,
+      "passed": 5
+    }
+  },
+  "source_checks": {
+    "counts": {
+      "python": 283,
+      "shell": 12,
+      "yaml": 21
+    },
+    "errors": []
+  },
+  "checkout": "af960cc5443010469a1355862a13803b19465653",
+  "totals": {
+    "passed": 749,
+    "failed": 0,
+    "skipped": 1,
+    "error": 0
+  },
+  "passed": true
+}

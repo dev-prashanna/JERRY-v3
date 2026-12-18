@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-11",
+  "checkout": "af960cc5443010469a1355862a13803b19465653",
+  "python_files_ast_parsed": 273,
+  "python_parse_errors": [],
+  "suites": {
+    "jerry_with_ros_setup": {"passed": 43, "failed": 0, "duration_s": 3.26},
+    "realtime_depth_app": {"passed": 182, "failed": 1, "duration_s": 64.48,
+      "failure": "tests/test_pipeline.py::test_pipeline_shutdown_is_clean: inference worker still alive after stop"},
+    "AURA": {"passed": 402, "failed": 0, "duration_s": 98.69},
+    "moondream_live_vqa": {"passed": 80, "failed": 0, "skipped": 8, "duration_s": 215.96},
+    "esp32_camera_receiver": {"passed": 4, "failed": 0, "duration_s": 2.61},
+    "adapter_watchdog": {"passed": 2, "failed": 0, "duration_s": 0.85},
+    "mujoco_physics": {"passed": 5, "failed": 0, "duration_s": 5.575}
+  },
+  "totals": {"passed": 718, "failed": 1, "skipped": 8},
+  "initial_unsourced_jerry_invocation": {"skipped": 1, "exit_code": 5, "counted_in_totals": false},
+  "prior_probe_outcomes_revalidated": {
+    "physical_motor_last_action_after_10_seconds_invalid_packets": "F",
+    "memory_scheduler_stop_error": "'<' not supported between instances of 'NoneType' and 'MemoryJob'",
+    "timed_out_tool_committed_later": true,
+    "cancelled_aura_request_queued_speech_chunks": 1,
+    "disconnected_vqa_camera_frame_age_s": 3600,
+    "stale_live_vqa_question_accepted_and_completed": true
+  },
+  "limitations": [
+    "Tests and synthetic benchmarks ran on a shared machine with the existing simulator and some audit work concurrent.",
+    "Live telemetry was passive and entirely in monitor mode; no autonomous success or true localization accuracy was measured.",
+    "Firmware behavior was compiled against inert stubs; no physical device or actual ESP32 SDK build was exercised.",
+    "No production application implementation was changed."
+  ]
+}

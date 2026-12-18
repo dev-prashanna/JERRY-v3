@@ -1,0 +1,11 @@
+{
+  "legacy_domain": "86",
+  "paused": true,
+  "resumed": true,
+  "legacy_state": {
+    "active": false,
+    "state": "MONITOR",
+    "start_requested": false
+  },
+  "validation_exit_code": 1
+}

@@ -1,0 +1,43 @@
+{
+  "source": "Toy Story Racer Buzz Lightyear Voice Clips.mp3",
+  "source_duration_seconds": 34.507755,
+  "selection_method": "Phrase boundaries estimated from local faster-whisper tiny.en transcription; mood labels inferred from dialogue context, pending listening review. No pitch, pace, denoising, or dynamics processing applied.",
+  "clips": [
+    {
+      "filename": "base_voice.wav",
+      "start": 0.0,
+      "end": 3.0,
+      "purpose": "Confident introduction for speaker identity"
+    },
+    {
+      "filename": "heroic.wav",
+      "start": 24.64,
+      "end": 27.85,
+      "purpose": "Heroic exclamation"
+    },
+    {
+      "filename": "urgent.wav",
+      "start": 16.15,
+      "end": 19.3,
+      "purpose": "Mayday and reinforcement request"
+    },
+    {
+      "filename": "wry.wav",
+      "start": 12.9,
+      "end": 16.12,
+      "purpose": "Dry and dismissive delivery"
+    },
+    {
+      "filename": "curious.wav",
+      "start": 19.8,
+      "end": 24.3,
+      "purpose": "Radio query and puzzled observation"
+    },
+    {
+      "filename": "deadpan.wav",
+      "start": 5.52,
+      "end": 8.9,
+      "purpose": "Matter-of-fact observation"
+    }
+  ]
+}

@@ -1,0 +1,213 @@
+{
+  "origin": [
+    -2.1,
+    -1.9500000000000002
+  ],
+  "resolution": 0.025,
+  "pixels": [
+    168,
+    156
+  ],
+  "spawn_clearance_m": 0.675000011920929,
+  "connected_free_area_m2": 2.8993750000000005,
+  "candidate_spawns": 27,
+  "occupied_pixels": 14965,
+  "scale_status": "estimated_not_measured",
+  "method": "Manual interpretation of 13 photos and a 12.49 second pan; parametric geometry with photo-derived surface textures. Not a photogrammetric survey.",
+  "visuals": 132,
+  "collisions": 50,
+  "textures": {
+    "wardrobe": {
+      "source": "IMG_20261213_122314.jpg",
+      "quadrilateral_normalized": [
+        [
+          0.237,
+          0.08
+        ],
+        [
+          0.65,
+          0.052
+        ],
+        [
+          0.655,
+          0.632
+        ],
+        [
+          0.271,
+          0.57
+        ]
+      ],
+      "output": "assets/captured_room/materials/textures/wardrobe.jpg"
+    },
+    "metal_cabinet": {
+      "source": "IMG_20261213_122314.jpg",
+      "quadrilateral_normalized": [
+        [
+          0.684,
+          0.17
+        ],
+        [
+          0.948,
+          0.187
+        ],
+        [
+          0.917,
+          0.666
+        ],
+        [
+          0.685,
+          0.612
+        ]
+      ],
+      "output": "assets/captured_room/materials/textures/metal_cabinet.jpg"
+    },
+    "bed_drawers": {
+      "source": "IMG_20261213_122359.jpg",
+      "quadrilateral_normalized": [
+        [
+          0.013,
+          0.435
+        ],
+        [
+          0.991,
+          0.436
+        ],
+        [
+          0.988,
+          0.699
+        ],
+        [
+          0.017,
+          0.687
+        ]
+      ],
+      "output": "assets/captured_room/materials/textures/bed_drawers.jpg"
+    },
+    "bookcase": {
+      "source": "IMG_20261213_122332.jpg",
+      "quadrilateral_normalized": [
+        [
+          0.125,
+          0.154
+        ],
+        [
+          0.33,
+          0.166
+        ],
+        [
+          0.333,
+          0.254
+        ],
+        [
+          0.138,
+          0.246
+        ]
+      ],
+      "output": "assets/captured_room/materials/textures/bookcase.jpg"
+    },
+    "curtain": {
+      "source": "IMG_20261213_122330.jpg",
+      "quadrilateral_normalized": [
+        [
+          0.035,
+          0.012
+        ],
+        [
+          0.364,
+          0.012
+        ],
+        [
+          0.365,
+          0.378
+        ],
+        [
+          0.035,
+          0.358
+        ]
+      ],
+      "output": "assets/captured_room/materials/textures/curtain.jpg"
+    },
+    "rug": {
+      "source": "IMG_20261213_122314.jpg",
+      "quadrilateral_normalized": [
+        [
+          0.398,
+          0.602
+        ],
+        [
+          0.796,
+          0.702
+        ],
+        [
+          0.678,
+          0.992
+        ],
+        [
+          0.224,
+          0.836
+        ]
+      ],
+      "output": "assets/captured_room/materials/textures/rug.jpg"
+    },
+    "floor_tile": {
+      "source": "IMG_20261213_122332.jpg",
+      "quadrilateral_normalized": [
+        [
+          0.823,
+          0.565
+        ],
+        [
+          0.907,
+          0.598
+        ],
+        [
+          0.852,
+          0.684
+        ],
+        [
+          0.768,
+          0.639
+        ]
+      ],
+      "output": "assets/captured_room/materials/textures/floor_tile.jpg"
+    },
+    "wood_grain": {
+      "source": "IMG_20261213_122359.jpg",
+      "quadrilateral_normalized": [
+        [
+          0.395,
+          0.476
+        ],
+        [
+          0.54,
+          0.476
+        ],
+        [
+          0.54,
+          0.64
+        ],
+        [
+          0.395,
+          0.64
+        ]
+      ],
+      "output": "assets/captured_room/materials/textures/wood_grain.jpg"
+    }
+  },
+  "source_sha256": {
+    "IMG_20261213_122310.jpg": "af20f304532893bb2e77d7ddf69b194f94acfaad03b97c478f8ed63333e97432",
+    "IMG_20261213_122312.jpg": "aa575fbf93762274f698f7927259dca434ccf724c392b860e07404551b6c7dae",
+    "IMG_20261213_122314.jpg": "70754d48bee28e318d338a187d2f60409dcb1428a95a65dd3ce214a1ce47a683",
+    "IMG_20261213_122316.jpg": "65a18d8ae68482d5a2f9c2d5cc45308ff25480d8b16756685fa27db55fe52a14",
+    "IMG_20261213_122330.jpg": "4bc046615816c401b8cc89fe67289fd1edec76f4798bf17a61e40704ab488036",
+    "IMG_20261213_122332.jpg": "f3f6e39287f48d1aeb0a941edf6bbb0a78ce68a95db94f127622e315f55f962a",
+    "IMG_20261213_122338.jpg": "2ccf06a507586e385d57303275a567cc7f7594f912148342ef5d0c6c5071a00d",
+    "IMG_20261213_122341.jpg": "98797c14066a2515f256f3ed1491936587fef2a18d2a7dc3782b6ce361b49439",
+    "IMG_20261213_122346.jpg": "e09b6dd15eee7c24b6f67a10d7197e10b714eda22e74318feb7f3fbcfb544546",
+    "IMG_20261213_122348.jpg": "382ba1cabd0013ef95f434e7adb1d517850184d08aec2f6000529cba1c7b693b",
+    "IMG_20261213_122353.jpg": "b63853ec12242038666d748ba014c22aec79b588e0d625efe6814b5f4d05cb1c",
+    "IMG_20261213_122355.jpg": "7dd801e194c9e09264ccb217c6d711ebc949a483c4bf22457c6f6f200f5980fc",
+    "IMG_20261213_122359.jpg": "1dcb555264b6c8ca113fe69ee8393a7cfeb02d40f0d0cd89c26b0688330349eb",
+    "VID_20261213_122407.mp4": "329657f233383ab9d2299a3343f5db499507d4a24354d9ff4d0eba91a78086bb"
+  }
+}

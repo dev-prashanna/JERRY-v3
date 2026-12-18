@@ -1,4 +1,83 @@
+# PlatformIO build artifacts
 .pio/
-include/secrets.h
+
+# Python
 __pycache__/
-*.pyc
+**/__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+**/.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+notebooks/.ipynb_checkpoints/
+
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.local
+**/.env.*.local
+
+# Logs, caches and generated artifacts
+kaggle_outputs/
+assets/voice_clips/*.wav
+kaggle_dataset/*.wav
+kaggle_dataset/scripts.json
+logs/
+*.log
+reports/
+benchmarks/*.json
+outputs/
+
+# Local model weights (too big for git)
+models/
+*.safetensors
+*.gguf
+*.pth
+*.onnx
+*.bin
+
+# Stray pip console-log files ("pip install x > 0.9.2")
+=[0-9]*
+
+# Local WiFi credentials (ESP32 firmware)
+esp32-cam-streamer/include/secrets.h
+esp32-robot-controller/include/secrets.h
+
+# Editor / local state
+.kilo/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# VBMD local simulation environment and ROS build output
+.venv-vbmd-sim/
+.venv-jerry/
+.cache/yolo/
+simulation/ros2_ws/build/
+simulation/ros2_ws/install/
+simulation/ros2_ws/log/
+
+# Integrated Jerry local state and build logs
+log/
+simulation/artifacts/jerry/
+
+# Android intermediate output and local APK signing key
+android-phone-camera/build/
+
+esp32-robot-original/include/secrets.h
+esp32-robot-safety/include/secrets.h
+
+# Private phone sharing password and tunnel state
+phone_camera/.share/
+
+# Dedicated private camera stream URL (workspace url.txt is also accepted)
+phone_camera/stream_url.txt
+
+# JERRY-v3 firmware local secrets (root include/)
+include/secrets.h

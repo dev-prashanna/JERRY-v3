@@ -1,0 +1,11 @@
+{
+  "ranges": {
+    "rear": 1.8847846984863281
+  },
+  "rear_publishers": 1,
+  "front_publishers": 0,
+  "left_publishers": 0,
+  "right_publishers": 0,
+  "depth_frame": 77,
+  "active": false
+}

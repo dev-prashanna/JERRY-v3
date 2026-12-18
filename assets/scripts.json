@@ -1,0 +1,28 @@
+[
+  {
+    "spk_audio": "base_voice.wav",
+    "text": "Mission control, prepare for an extraordinary adventure! This team is ready for anything!",
+    "emo_text": "heroic, delighted, boldly confident, playful and energetic",
+    "emo_audio": "heroic.wav",
+    "emo_alpha": 0.9,
+    "duration_factor": 0.95,
+    "output_filename": "01_heroic_playful.wav"
+  },
+  {
+    "spk_audio": "base_voice.wav",
+    "text": "Mayday! The navigation system is down! Stay together, team. We are getting everyone home!",
+    "emo_text": "urgent, alarmed and dramatic, rallying the team with determination",
+    "emo_audio": "urgent.wav",
+    "emo_alpha": 0.92,
+    "duration_factor": 0.9,
+    "output_filename": "02_urgent_dramatic.wav"
+  },
+  {
+    "spk_audio": "base_voice.wav",
+    "text": "Well, would you look at that? A mysterious signal! Shall we investigate, partner?",
+    "emo_text": "happy, curious, pleasantly surprised, excited and playfully teasing",
+    "emo_alpha": 0.85,
+    "duration_factor": 0.98,
+    "output_filename": "03_curious_excited.wav"
+  }
+]

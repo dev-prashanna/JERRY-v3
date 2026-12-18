@@ -1,0 +1,308 @@
+{
+  "duration_wall_s": 20.06183115099998,
+  "status_messages": 400,
+  "camera_messages": 139,
+  "states": {
+    "MONITOR": 400
+  },
+  "reasons": {
+    "Preview only - press Start movement": 400
+  },
+  "camera_hz": 6.9394000136165355,
+  "control_status_hz": 19.995843909447974,
+  "depth_age_wall_s": {
+    "median": 0.15296816000011404,
+    "p95": 0.29808679600000687,
+    "max": 0.39811296199991375
+  },
+  "depth_age_sensor_s": {
+    "median": 0.14749999999999092,
+    "p95": 0.2610000000000127,
+    "max": 0.3639999999999759
+  },
+  "inference_ms": {
+    "median": 16.897201538085938,
+    "p95": 22.38750457763672,
+    "max": 24.524927139282227
+  },
+  "preprocess_ms": {
+    "median": 7.718324661254883,
+    "p95": 12.865066528320312,
+    "max": 15.442132949829102
+  },
+  "postprocess_ms": {
+    "median": 0.8912086486816406,
+    "p95": 1.7032623291015625,
+    "max": 3.330230712890625
+  },
+  "slam_processing_ms": {
+    "median": 25.38775099992563,
+    "p95": 41.192349000084505,
+    "max": 85.51242399994408
+  },
+  "slam_age_s": {
+    "median": 0.07307584550005686,
+    "p95": 0.23234414600005948,
+    "max": 0.3737956979998671
+  },
+  "slam_plan_age_s": {
+    "median": 0.3740889734999655,
+    "p95": 0.7251439190001747,
+    "max": 0.8705379329999232
+  },
+  "slam_trusted_pose_age_s": {
+    "median": 0.117999999999995,
+    "p95": 0.242999999999995,
+    "max": 0.3639999999999759
+  },
+  "first": {
+    "active": false,
+    "simulation_time_s": 448.616,
+    "mode": "explore",
+    "attitude": {
+      "roll_deg": 0.005464369064672142,
+      "pitch_deg": 0.03291060843146285,
+      "yaw_deg": -27.63346947324159,
+      "heading_deg": 117.63346947324159,
+      "acceleration_m_s2": [
+        -0.0057195093652734124,
+        0.007515074867780268,
+        9.820804564130325
+      ],
+      "angular_velocity_deg_s": [
+        -0.025533540472745208,
+        -0.0804937778210184,
+        -0.06365443373332204
+      ],
+      "magnetic_field_uT": [
+        -19.01156552170712,
+        36.61180240073854,
+        12.510480243654122
+      ],
+      "ready": true,
+      "imu_age_s": 0.01728128799982187,
+      "mag_age_s": 0.03134161299999505
+    },
+    "mapping": {
+      "x_m": 0.35801968570082404,
+      "y_m": 0.4040323481773007,
+      "vo_inliers": 17,
+      "observed_m2": 9.800000000000002,
+      "loop_closures": 0
+    },
+    "state": "MONITOR",
+    "reason": "Preview only - press Start movement",
+    "linear_m_s": 0.0,
+    "yaw_rad_s": 0.0,
+    "depth_unit": "relative inverse depth, not metres",
+    "depth_age_wall_s": 0.15074268399985158,
+    "depth_age_sensor_s": 0.11599999999998545,
+    "inference_ms": 23.166418075561523,
+    "preprocess_ms": 13.229608535766602,
+    "postprocess_ms": 0.7476806640625,
+    "scores": [
+      0.5299221873283386,
+      0.42728447914123535,
+      0.12531934678554535
+    ],
+    "near_coverage": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "ultrasound_m": {
+      "front": 0.38020557165145874,
+      "left": 1.3734782934188843,
+      "rear": 0.8292115926742554,
+      "right": 1.6350090503692627
+    },
+    "ultrasound_age_s": {
+      "front": 0.3314620459998423,
+      "left": 0.25260762199991404,
+      "rear": 0.17762782799991328,
+      "right": 0.08199149600000055
+    },
+    "frame_id": 3174,
+    "suggested_state": "EXPLORE",
+    "suggested_reason": "Following the fixed destination with continuous steering",
+    "suggested_linear_m_s": 0.029343292827305096,
+    "suggested_yaw_rad_s": -0.08288491171171933,
+    "start_requested": false,
+    "arming": false,
+    "command_time_s": 1049.990138362,
+    "target_linear_m_s": 0.029343292827305096,
+    "target_yaw_rad_s": -0.08288491171171933,
+    "objects": {
+      "status": "yolo11n ready on CUDA:0",
+      "age_s": 0.4208749040001294,
+      "frames": 1252,
+      "count": 0
+    },
+    "slam": {
+      "pose": [
+        0.35801968570082404,
+        0.4040323481773007,
+        -0.48230772311853753
+      ],
+      "ready": true,
+      "status": "TRACKING \u00b7 flat-floor visual/compass SLAM",
+      "capacity_reached": false,
+      "scan_records": 1494,
+      "restored_map": true,
+      "relocalizing": false,
+      "memory_status": "Map checkpoint enabled: /home/prashanna/Documents/PROJECT VBMD/simulation/artifacts/jerry/slam-memory.npz",
+      "inliers": 17,
+      "good_streak": 2988,
+      "trusted_pose_age_s": 0.11599999999998545,
+      "processing_ms": 34.302658000115116,
+      "keyframes": 81,
+      "loop_closures": 0,
+      "observed_m2": 9.800000000000002,
+      "free_m2": 8.940000000000001,
+      "goal": [
+        2.375,
+        0.5750000000000002
+      ],
+      "goal_id": 3,
+      "completed_goals": 1,
+      "stall_seconds": 0.0,
+      "stalled_goals": 1,
+      "last_stall_reason": "Destination #2 abandoned after 60 s without progress",
+      "goal_distance_m": 2.024213310459194,
+      "route_revision": 6,
+      "planner_state": "EXPLORING",
+      "interest": "Travelling to destination #3; 2.02 m remaining",
+      "visited_places": 7,
+      "age_s": 0.11494107499993333,
+      "revision": 3164,
+      "plan_ready": true,
+      "plan_age_s": 0.07713386800014632
+    }
+  },
+  "last": {
+    "active": false,
+    "simulation_time_s": 465.271,
+    "mode": "explore",
+    "attitude": {
+      "roll_deg": -0.0014448643075007169,
+      "pitch_deg": 0.009841657904587216,
+      "yaw_deg": -27.643992024983277,
+      "heading_deg": 117.64399202498328,
+      "acceleration_m_s2": [
+        -0.03093735411247412,
+        -0.02410896892843493,
+        9.814085539031423
+      ],
+      "angular_velocity_deg_s": [
+        -0.09759862017801059,
+        0.23111308654284352,
+        0.11068211169003707
+      ],
+      "magnetic_field_uT": [
+        -19.01536302606815,
+        36.37658133473664,
+        12.536004753676421
+      ],
+      "ready": true,
+      "imu_age_s": 0.006744098000126542,
+      "mag_age_s": 0.02898203600011584
+    },
+    "mapping": {
+      "x_m": 0.35740612158237167,
+      "y_m": 0.40450994916263405,
+      "vo_inliers": 17,
+      "observed_m2": 9.800000000000002,
+      "loop_closures": 0
+    },
+    "state": "MONITOR",
+    "reason": "Preview only - press Start movement",
+    "linear_m_s": 0.0,
+    "yaw_rad_s": 0.0,
+    "depth_unit": "relative inverse depth, not metres",
+    "depth_age_wall_s": 0.17557387200008634,
+    "depth_age_sensor_s": 0.171000000000015,
+    "inference_ms": 15.16270637512207,
+    "preprocess_ms": 9.006500244140625,
+    "postprocess_ms": 1.337289810180664,
+    "scores": [
+      0.5299221873283386,
+      0.42728447914123535,
+      0.12531934678554535
+    ],
+    "near_coverage": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "ultrasound_m": {
+      "front": 0.38124027848243713,
+      "left": 1.3734681606292725,
+      "rear": 0.8289886116981506,
+      "right": 1.6254526376724243
+    },
+    "ultrasound_age_s": {
+      "front": 0.10692408099998829,
+      "left": 0.04070442800002638,
+      "rear": 0.2534257890001754,
+      "right": 0.17386220100001992
+    },
+    "frame_id": 3311,
+    "suggested_state": "EXPLORE",
+    "suggested_reason": "Following the fixed destination with continuous steering",
+    "suggested_linear_m_s": 0.029519553849219105,
+    "suggested_yaw_rad_s": -0.08323042659854997,
+    "start_requested": false,
+    "arming": false,
+    "command_time_s": 1069.941937794,
+    "target_linear_m_s": 0.029519553849219105,
+    "target_yaw_rad_s": -0.08323042659854997,
+    "objects": {
+      "status": "yolo11n ready on CUDA:0",
+      "age_s": 0.5417577809998875,
+      "frames": 1302,
+      "count": 0
+    },
+    "slam": {
+      "pose": [
+        0.35740612158237167,
+        0.40450994916263405,
+        -0.4826251440189062
+      ],
+      "ready": true,
+      "status": "TRACKING \u00b7 flat-floor visual/compass SLAM",
+      "capacity_reached": false,
+      "scan_records": 1494,
+      "restored_map": true,
+      "relocalizing": false,
+      "memory_status": "Map checkpoint enabled: /home/prashanna/Documents/PROJECT VBMD/simulation/artifacts/jerry/slam-memory.npz",
+      "inliers": 17,
+      "good_streak": 3126,
+      "trusted_pose_age_s": 0.07100000000002638,
+      "processing_ms": 14.42251399998895,
+      "keyframes": 81,
+      "loop_closures": 0,
+      "observed_m2": 9.800000000000002,
+      "free_m2": 8.940000000000001,
+      "goal": [
+        2.375,
+        0.5750000000000002
+      ],
+      "goal_id": 3,
+      "completed_goals": 1,
+      "stall_seconds": 0.0,
+      "stalled_goals": 1,
+      "last_stall_reason": "Destination #2 abandoned after 60 s without progress",
+      "goal_distance_m": 2.0244879442005614,
+      "route_revision": 6,
+      "planner_state": "EXPLORING",
+      "interest": "Travelling to destination #3; 2.02 m remaining",
+      "visited_places": 7,
+      "age_s": 0.03642720599987115,
+      "revision": 3302,
+      "plan_ready": true,
+      "plan_age_s": 0.6743556569999782
+    }
+  },
+  "distinct_depth_frames": 138,
+  "motion_status_samples": 0
+}

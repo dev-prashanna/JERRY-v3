@@ -1,0 +1,14 @@
+{
+  "id": "prashannadeveloper/indextts-emotion-runner",
+  "title": "indextts-emotion-runner",
+  "code_file": "run_indextts.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "enable_internet": true,
+  "dataset_sources": [
+    "prashannadeveloper/character-voice-clips"
+  ]
+}

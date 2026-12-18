@@ -1,43 +1,207 @@
-# JERRY v3
+> Current Gazebo profile: **RGB plus simulated metric depth obstacle avoidance, with no ultrasonic sensors**. The active runtime has no SLAM, map, pose estimator or frontier planner. Historical screenshots below show the previous design.
 
-This is the corrected version of the web controlled sketch with LDR and MPU6050 telemetry. The front and rear sensor assignments follow the corrected physical orientation supplied by the user. Verify every connection against the actual robot before flashing. The 15 cm threshold is a detection threshold; physical stopping distance depends on speed and traction.
+# PROJECT JERRY
 
-## Wiring
+**Planning to build a pet robot capable of understanding and learning the environment around it like a lively creature.**
 
-| Device | Signal | ESP32 GPIO |
-|---|---|---:|
-| Motor driver, motor A | ENA (PWM) | 5 |
-| Motor driver, motor A | IN1 / IN2 | 18 / 19 |
-| Motor driver, motor B | ENB (PWM) | 23 |
-| Motor driver, motor B | IN3 / IN4 | 21 / 22 |
-| Front HC-SR04 | TRIG / ECHO | 15 / 4 |
-| Rear HC-SR04 | TRIG / ECHO | 13 / 14 |
-| MPU6050 | SDA / SCL | 26 / 25 |
-| LDR divider output | Analog input | 33 |
+PROJECT JERRY is the full-stack workspace for that robot: ESP32 firmware for the body, Python perception and dialogue software for the brain, a photo-derived FreeCAD model, a Gazebo/ROS 2 simulation of the same machine, and the experimental notebooks that got it started. Everything here is hardware you can buy off the shelf plus code that runs locally — no cloud lock-in, no proprietary SDK.
 
-The `JERRY-v3` forward and backward motor polarity is reversed from the earlier safety firmware, matching the physical drivetrain direction reported by the operator. `/forward` drives motor A IN1 low / IN2 high and motor B IN3 low / IN4 high. `/backward` drives both motors with the opposite polarity. Left and right pivot wiring and commands are unchanged. The front sonar still guards `/forward`, and the rear sonar guards `/backward`.
+Right now the "brain" is a laptop or mini-PC sitting on top of a small ESP32-driven chassis. The long-term goal is a companion robot that can see a room, reason about what it sees, navigate toward things, and talk to you about them — an organism, not an appliance.
 
-- Connect both HC-SR04 VCC pins to 5 V and their GND pins to common ground. **Level shift each 5 V ECHO signal to 3.3 V** before connecting it to GPIO 4 or 14. A resistor divider with 1 kΩ from ECHO to the GPIO and 2 kΩ from GPIO to GND gives about 3.3 V.
-- Connect MPU6050 VCC to 3.3 V, GND to common ground, and keep I2C pull-ups at 3.3 V. The firmware expects its default I2C address, `0x68` (AD0 low).
-- Make the LDR divider from 3.3 V and GND. Its output must stay within 0–3.3 V at GPIO 33.
-- Connect the motor driver logic ground and the ESP32 ground together. Power motors from a suitable separate motor supply through the driver; do not power them from an ESP32 GPIO. If using an L298N board, remove its ENA and ENB jumpers so the PWM wires control those pins.
-- GPIO 4 and 15 are ESP32 boot strapping pins. If the board fails to boot after sensor wiring, inspect those signal levels at reset.
+Hardware and previous implementation details: [JERRY_DESCRIPTION.md](JERRY_DESCRIPTION.md).
 
-## Build and use
+Next development steps: [technical roadmap](docs/JERRY_TECHNICAL_ROADMAP.md) covering coordinated recovery, footprint-aware navigation, repeatable benchmarks, dashboard controls, durable maps, object-directed navigation and emotional expression, with delivery phases and acceptance gates.
 
-Copy `include/secrets.example.h` to `include/secrets.h` and enter the Wi-Fi credentials. The secrets file is ignored by Git. Keep the robot still and flat for the MPU6050 calibration at startup.
+---
+
+## Control Jerry from Codex
+
+The integrated Gazebo runtime now exposes a local MCP server. Codex can inspect the robot camera/map, admit bounded exploration, stop, query tasks and memory, and use local Whisper/Kokoro speech. The robot runtime makes no separate LLM planning calls.
+
+See [Jerry MCP setup and tools](docs/JERRY_MCP.md). The server launcher is `simulation/run_robot_mcp.sh`; `simulation/check_robot_mcp.sh` validates the MCP → ROS → Gazebo path. Semantic object navigation and physical hardware remain gated capabilities.
+
+## Gallery
+
+| Physical prototype — front view | Physical prototype — top view |
+|---|---|
+| ![Jerry physical robot prototype showing its four-wheel chassis and front ultrasonic sensor](assets/jerry-physical-front.jpeg) | ![Top view of Jerry showing the controller boards, breadboard, motor driver and wiring](assets/jerry-physical-top.jpeg) |
+| Jerry's assembled four-wheel prototype with its front ultrasonic sensor and stacked electronics. | The physical prototype's controller boards, breadboard, motor driver and sensor wiring. |
+
+| | |
+|---|---|
+| ![Robot in the Gazebo environment](Robot_Environment.png) | ![Live SLAM exploration dashboard](JERRY_SLAM.png) |
+| **Fig. 1 — Simulation environment.** The CAD-derived robot in the interactive Gazebo lab: checker floor, colored wall landmarks, fixed obstacles and a movable box, with the live ESP32-CAM image panel on the right. | **Fig. 2 — Live SLAM dashboard.** The JERRY exploration UI: occupancy map with planned route and frontier target, camera/depth and YOLO object tabs, and live status tables (pose estimate, tracking, planner state). |
+| ![Robot design view](JERRY_DESIGN.png) | ![Robot design detail](Dismanteled.png) |
+| **Fig. 3 — Robot design view.** Close-up of the four-wheel differential-drive chassis as modeled for simulation — wheels, ultrasonic modules, decks and wiring. | **Fig. 4 — Design detail.** Further view of the robot model used to validate component layout before hardware changes. |
+
+More CAD renders (isometric, exploded, orthographic and navigation layout) live in [`cad/vbmd_robot/previews/`](cad/vbmd_robot/previews/).
+
+| | |
+|---|---|
+| ![Isometric CAD render](cad/vbmd_robot/previews/isometric.png) | ![Exploded CAD view](cad/vbmd_robot/previews/exploded.png) |
+| **Fig. 5 — Isometric assembly.** Full photo-derived FreeCAD model: transparent decks, gearmotors, L298N driver, breadboard/ESP32 stack, four ultrasonics and the two-cell battery holder. | **Fig. 6 — Exploded view.** Electronics lifted off the chassis to show the stacked deck structure and component placement. |
+
+---
+
+## What's in here
+
+| Directory | What it is |
+|---|---|
+| `cad/` | Photo-derived FreeCAD assembly of the physical robot (170 × 160 × 140 mm, 60 mm wheels), parametric build scripts, STEP/STL exports, previews and the original reference photographs. See [`cad/vbmd_robot/README.md`](cad/vbmd_robot/README.md). |
+| `simulation/` | Gazebo Harmonic + ROS 2 Jazzy package: URDF, CAD-derived meshes, interactive lab world, RGB and metric depth camera bridge, keyboard/autonomy adapter and launch scripts. Gazebo is the primary simulator. See [`simulation/README.md`](simulation/README.md). |
+| `AURA/` | The hybrid multimodal assistant — Whisper STT → LLM intent router → Moondream-2 VLM → Kokoro-82M TTS, with a state-machine orchestrator, memory system and a PySide6 dashboard. This is Jerry's dialogue and perception core. |
+| `realtime_depth_app/` | Real-time monocular depth (Depth Anything V2) plus the integrated robot dashboard; Gazebo movement uses simulated metric depth for obstacle avoidance. |
+| `moondream-live-vqa/` | Live visual question answering against a local Moondream-2 checkpoint — point the camera at something, ask in English, get an answer. No cloud, no token. |
+| `esp32-cam-streamer/` | ESP32-CAM firmware + Python receiver that streams live video over WiFi. Jerry's eyes on a $5 board. |
+| `esp32-motor-driver/` | ESP32 firmware for dual DC motor control (L298N), driven over UDP with a command failsafe. Jerry's legs. |
+| `esp32-robot-controller/` | Combined L298N + rear ultrasonic firmware with a 4 cm stop latch, sensor checks, 400 ms watchdog and acknowledged Python USB control through `robot_control/`. See [usage](esp32-robot-controller/README.md). |
+| `esp32-robot-original/` | Working `robot.ino` adaptation for the installed motor/sonar pins; an independent ESP32 sensor task stops both motors at 7 cm or closer. |
+| `esp32_mcp/` | Physical robot MCP: live distances, PWM configuration, finite host-timed motor calls and STOP. See [agent setup](docs/ESP32_MCP.md). |
+| `esp32-hcsr04/` | HC-SR04 ultrasonic ranging firmware for obstacle avoidance. Jerry's whiskers. |
+| `esp32-servo/` | Servo control firmware for panning a camera or sensor head. Jerry looking around. |
+| `src/` | Shared Python library: robot motion driver (UDP + LLM driving agent), vision helpers, voice TTS glue, Gemini-backed question generation. |
+| `notebooks/` | Early depth-estimation experiments — where the project started. |
+
+Each sub-project has its own `README.md`; start there if you want the detail on any one piece.
+
+---
+
+## The stack
+
+**Hardware**
+
+- ESP32-CAM (streaming video)
+- ESP32 DevKit + L298N motor driver + DC gear motors (drive base)
+- HC-SR04 ultrasonic sensor (proximity) — four-direction ranging in CAD/simulation
+- SG90/MG90S servos (sensor head pan/tilt)
+- Any USB or network webcam for the high-resolution perception path
+
+**Software**
+
+- **Language models** — Groq-hosted LLMs for intent routing and response composition, with a deterministic local fallback so the robot still works offline
+- **Vision** — Moondream-2 running locally for visual question answering; Depth Anything V2 for monocular depth; YOLO for object detection
+- **Speech** — faster-whisper for STT, Kokoro-82M for TTS — both local, both real-time
+- **Simulation** — Gazebo Harmonic + ROS 2 Jazzy with a CAD-derived robot model and sensor-only interfaces (no fabricated odometry)
+- **Mechanical** — parametric FreeCAD model rebuildable from `dimensions.json`
+- **Orchestration** — a bounded, observable state machine (`AURA`) that keeps every turn inspectable
+- **Interfaces** — PySide6 desktop dashboard (dialogue + robot exploration), interactive CLI, and push-to-talk text entry
+- **Firmware** — Arduino/PlatformIO C++ on ESP32, spoken to over UDP
+
+---
+
+## Quick start
+
+### 1. Clone and enter the workspace
 
 ```bash
-pio run
-pio run -t upload --upload-port /dev/ttyUSB0
+git clone https://github.com/dev-prashanna/PROJECT-JERRY.git
+cd PROJECT-JERRY
 ```
 
-The Serial Monitor runs at 115200 baud and prints the robot IP address. Open that IP in a browser. `/getSensorData` reports `null` for a sonar with no valid echo and includes the raw distance and echo pulse duration for diagnosis. Dashboard distances use the median of up to five valid pings; the safety cutoff uses each raw reading immediately on a FreeRTOS task pinned to core 0. The web server and IMU run in the Arduino loop on core 1. The task alternates sensors with a 35 ms gap after each echo wait and never uses a clearance reading older than 180 ms to start or continue motion. Telemetry includes `safetyCore` and each sensor's most recent sample gap. The dashboard is served from flash and never starts another telemetry poll while one is pending.
+### 2. Run the dialogue brain (AURA)
 
-A valid reading at or below 15 cm immediately disables both motor enables when moving toward that obstacle. A front obstacle blocks forward while allowing backward and turns if the rear sensor is clear; a rear obstacle blocks backward while allowing forward and turns if the front sensor is clear. Turns are blocked when both directions are unsafe. A known close obstacle remains blocked for at least one second and needs three valid readings above 20 cm to clear. One missed echo is tolerated; if the last valid reading is over 180 ms old, that direction blocks. If both sensors show no echo, the robot will not drive. After an automatic stop, issue a new movement command; the robot does not restart by itself.
+```bash
+cd AURA
+pip install -r requirements.txt
+pip install -r requirements-desktop.txt  # camera, local models, audio and GUI
+cp .env.example .env          # add your GROQ_API_KEY
+python3 main.py --demo        # scripted acceptance run
+python3 main.py --gui         # desktop dashboard with live camera + depth
+```
 
-Dashboard direction buttons are press and hold controls. Release sends STOP. Every movement request has a board enforced lease: 900 ms by default, or `duration_ms=100..5000` for a client that explicitly supplies it. If the web connection stalls, the safety task stops the motors when the lease expires. Dashboard requests include a sequence number so a delayed direction request cannot override a newer STOP. Refreshing the dashboard source requires `python3 build_dashboard.py` before rebuilding the firmware; the generated gzip page is about 2.2 KB.
+See `AURA/docs/SETUP.md` for full installation notes, device selection, and troubleshooting.
 
-If the dashboard reports `No echo` and `0 µs`, the ESP32 saw no ECHO pulse. Verify the sensor's 5 V power, shared ground, TRIG and ECHO pins, and both ECHO level shifters. Try a large flat target about 10 cm from the sensor; a hand can give inconsistent reflections. Filtering cannot recover an echo that never reaches the ESP32.
+To use the Android phone stream in `url.txt` for the existing camera preview,
+VLM, depth and LLM dialogue pipeline, run `./run_phone_jerry.sh` from the
+workspace root. See [phone camera integration](phone_camera/README.md) for
+terminal mode, source overrides and the standalone depth viewer.
 
-Test the readings with the wheels lifted off the floor before driving. Check that front and rear are not swapped and that each blocked direction cuts both motor outputs.
+### 3. Launch the robot simulation (Gazebo + depth avoidance + exploration)
+
+```bash
+simulation/run_robot.sh       # Gazebo + depth dashboard; press Start exploring for a bounded mission
+```
+
+Or start only the simulator: `simulation/run_gazebo.sh` (options: `rviz:=true`, `autonomy:=true`, `headless:=true`). See [`simulation/README.md`](simulation/README.md) for keyboard control, ROS topics and tests.
+
+### 4. Drive the physical robot chassis
+
+```bash
+# join the ESP32's soft-AP (192.168.4.1), then:
+python3 src/robot/driver.py --manual     # WASD keyboard control
+python3 src/robot/driver.py "drive to the wall"   # LLM-driven one-shot
+```
+
+### 5. Stream video from the ESP32-CAM
+
+Build and flash `esp32-cam-streamer/` with PlatformIO, then:
+
+```bash
+python3 esp32-cam-streamer/stream.py
+```
+
+---
+
+## How the pieces talk to each other
+
+```
+              ┌──────────────────────────────────────────┐
+              │                ESP32 body                │
+              │  cam-streamer ─ motor-driver ─ hcsr04    │
+              └───────┬──────────────┬───────────┬───────┘
+                      │ UDP/video    │ UDP       │ serial
+                      ▼              ▼           ▼
+   webcam ──►  ┌─────────────────────────────────────────┐
+               │              AURA (Python)              │
+               │  Whisper ─► intent router ─► Moondream  │
+               │      ▲              │            │      │
+               │      │              ▼            ▼      │
+               │   Kokoro ◄── response gen   depth map   │
+               └──────────────────┬──────────────────────┘
+                                  │
+                                  ▼
+                          PySide6 dashboard
+
+   CAD (FreeCAD) ──export──► URDF/meshes ──► Gazebo + ROS 2
+                                              │ camera + 4× ultrasonic
+                                              ▼
+                         realtime_depth_app robot dashboard
+                         (relative depth · rear ultrasound · local exploration)
+```
+
+A single dialogue turn looks like: hear a question → transcribe it → route the intent → (if visual) grab a camera frame and ask Moondream + depth what's there → compose a spoken reply → say it out loud. Every stage is logged and bounded by timeouts, so a failure in one never hangs the whole loop.
+
+The navigation path is separate: Gazebo publishes hardware-equivalent sensor topics; the dashboard builds an occupancy map, picks frontier goals with visit memory, and drives via `/cmd_vel`. No lidar, no fake `/odom` — sensor-only by design.
+
+---
+
+## Roadmap
+
+- [x] ESP32 motor, servo, ultrasonic and camera firmware
+- [x] Local STT / VLM / TTS dialogue loop (AURA)
+- [x] Real-time depth perception with distance measurement
+- [x] LLM-driven navigation commands to the chassis
+- [x] Photo-derived CAD model with parametric rebuild
+- [x] Gazebo/ROS 2 simulation with camera + four-direction ranging
+- [x] Local depth-guided exploration with one rear ultrasonic sensor
+- [ ] Tight coupling of depth + navigation ("walk to the red chair")
+- [ ] On-device learning of room layout and landmarks
+- [ ] Long-term memory of people and objects across sessions
+- [ ] Emotion / personality layer so Jerry reacts like a creature, not a query engine
+- [ ] Fully onboard compute (Jetson or equivalent) so Jerry cuts the laptop loose
+
+---
+
+## Project status
+
+Actively under development. This repository is the complete working tree — firmware, perception, dialogue, CAD, simulation, and the experiments in between. Expect rough edges; the intent is to build in public and keep every subsystem runnable on its own.
+
+## License
+
+Released under the [MIT License](LICENSE). Copyright © 2026 Prashanna Tiwari.
+
+## Author
+
+**Prashanna Tiwari** — [github.com/dev-prashanna](https://github.com/dev-prashanna)
+
+Physical ESP32 navigation with the live camera stream and rear sonar: [JERRY physical dashboard](docs/JERRY_PHYSICAL.md). Start stopped with `./run_jerry_physical.sh`.
