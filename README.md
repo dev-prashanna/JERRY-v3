@@ -20,6 +20,20 @@ The integrated Gazebo runtime now exposes a local MCP server. Codex can inspect 
 
 See [Jerry MCP setup and tools](docs/JERRY_MCP.md). The server launcher is `simulation/run_robot_mcp.sh`; `simulation/check_robot_mcp.sh` validates the MCP → ROS → Gazebo path. Semantic object navigation and physical hardware remain gated capabilities.
 
+## Autonomous exploration with OpenCode
+
+The multimodal JERRY stack (`run_phone_jerry.sh` → AURA GUI) can hand the physical robot to an autonomous OpenCode agent. The agent follows the **Open-World Exploration** system prompt in [`.opencode/agent/jerry-explorer.md`](.opencode/agent/jerry-explorer.md) and its mandatory loop: inspect sensors + camera + depth grid → plan → move for exactly 2 seconds at PWM 200 → stop → re-inspect.
+
+| Component | Role |
+| --- | --- |
+| `.opencode/agent/jerry-explorer.md` | System prompt / agent definition (Open-World Exploration) |
+| `opencode.json` + `jerry_opencode/mcp_server.py` | `jerry-explore` MCP bridge: `explore_state`, `explore_move`, `explore_stop` |
+| `jerry_opencode/launcher.py` | Auto-launch, supervision and stop of the `opencode run` session |
+| `scripts/start_jerry_exploration.sh` / `scripts/stop_jerry_exploration.sh` | Manual start / stop (also halts motors and kills the session) |
+| `AURA/aura_mcp/service.py` | Camera frame + 3×4 depth-grid scoring over AURA's Unix socket |
+
+Full instructions and safety notes: [docs/JERRY_OPENCODE_EXPLORATION.md](docs/JERRY_OPENCODE_EXPLORATION.md). Front-IR collision prevention stays in ESP32 firmware; every move uses the board's 2 s motion lease and ends with a host-side STOP.
+
 ## Gallery
 
 | Physical prototype — front view | Physical prototype — top view |

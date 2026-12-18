@@ -292,6 +292,19 @@ def run_gui(settings: Any = None, *, speak: bool = True, listen: bool = True) ->
     control_server = AuraSocketServer(AuraService(agent, window.camera._depth_service))
     control_server.start()
 
+    # Auto-launch the OpenCode open-world exploration session with the
+    # jerry-explorer agent (system prompt loaded from .opencode/agent/).
+    try:
+        import sys as _sys
+        from pathlib import Path as _Path
+        _root = str(_Path(__file__).resolve().parents[3])
+        if _root not in _sys.path:
+            _sys.path.insert(0, _root)
+        from jerry_opencode.launcher import start_explorer
+        start_explorer()
+    except Exception:
+        traceback.print_exc()
+
     # Let the pipeline finish loading in the background; show a hint meanwhile.
     QTimer.singleShot(4000, lambda: window.statusBar().showMessage(
         "warmup complete · ready for voice or text"
@@ -300,6 +313,12 @@ def run_gui(settings: Any = None, *, speak: bool = True, listen: bool = True) ->
     try:
         code = app.exec()
     finally:
+        # Halt the exploration session and motors before closing the bridge.
+        try:
+            from jerry_opencode.launcher import stop_explorer
+            stop_explorer()
+        except Exception:
+            traceback.print_exc()
         control_server.stop()
     try:
         agent.shutdown(timeout_s=3.0)

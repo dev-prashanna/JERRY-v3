@@ -22,6 +22,41 @@ def _dump(obj: Any) -> Any:
     return obj
 
 
+def compute_depth_grid(depth: Any, rows: int = 3, cols: int = 4):
+    """Per-cell normalized inverse-depth scores (1 = near, 0 = far)."""
+    import numpy as np
+    array = np.asarray(depth, dtype=float)
+    finite = array[np.isfinite(array)]
+    if finite.size == 0:
+        return None
+    lo, hi = float(finite.min()), float(finite.max())
+    span = hi - lo
+    h, w = array.shape
+    scores = []
+    for row_index in range(rows):
+        row_scores = []
+        r0 = row_index * h // rows
+        r1 = (row_index + 1) * h // rows
+        for col_index in range(cols):
+            c0 = col_index * w // cols
+            c1 = (col_index + 1) * w // cols
+            cell = array[r0:r1, c0:c1]
+            cell = cell[np.isfinite(cell)]
+            if cell.size == 0:
+                row_scores.append(None)
+            elif span <= 1e-9:
+                row_scores.append(0.5)
+            else:
+                row_scores.append(round(float((cell.mean() - lo) / span), 3))
+        scores.append(row_scores)
+    return {
+        'rows': rows,
+        'cols': cols,
+        'scores': scores,
+        'convention': 'normalized inverse depth per cell: 1 = near, 0 = far',
+    }
+
+
 class AuraService:
     def __init__(self, agent: Any, depth_service: Any = None):
         self.agent = agent
@@ -501,6 +536,7 @@ class AuraService:
                 'unit': frame.unit, 'convention': frame.convention,
                 'min': float(finite.min()), 'max': float(finite.max()),
                 'center': center if np.isfinite(center) else None,
+                'grid': compute_depth_grid(depth),
                 'image_path': self._save_image(frame.viz, 'depth') if save_image else None,
                 'note': 'Relative inverse depth: higher means nearer; values are not meters.'}
 

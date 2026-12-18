@@ -78,6 +78,4 @@ phone_camera/.share/
 
 # Dedicated private camera stream URL (workspace url.txt is also accepted)
 phone_camera/stream_url.txt
-
-# JERRY-v3 firmware local secrets (root include/)
-include/secrets.h
+url.txt
